@@ -2,7 +2,7 @@
 
 Generated from the live server on 2026-12-04: **309 tools**. Every tool is one call to the Sellvance REST API (`/api/v1/`), so this list follows the product: a new API endpoint becomes a new tool without a release of this repository.
 
-Your client sees only the tools your key or connector allows (see *Scopes* in the README). Workspace tools are on `/mcp/ws/<workspace>/`, account tools on `/mcp/account/`.
+Your client sees only the tools your key or connector allows (see *Scopes* in the README). Workspace tools are on `/mcp/` (or `/mcp/ws/<workspace>/` with an account-level key), account tools on `/mcp/account/`.
 
 
 ## Company and people search (30)

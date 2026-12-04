@@ -12,13 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://sellvance.com/mcp/ws/{workspace_id}/",
-      "variables": {
-        "workspace_id": {
-          "description": "Your workspace ID, shown in the Sellvance app under Settings → MCP",
-          "isRequired": true
-        }
-      },
+      "url": "https://sellvance.com/mcp/",
       "headers": [
         {
           "name": "Authorization",

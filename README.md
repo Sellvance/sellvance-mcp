@@ -6,7 +6,7 @@ Find B2B companies, research them with AI, and run cold email campaigns from Cla
 
 This repository has the connection instructions, the full tool list, two agent skills and worked examples. The server itself is hosted; there is nothing to install or run.
 
-- **Server URL:** `https://sellvance.com/mcp/ws/<workspace-id>/` (one workspace) or `https://sellvance.com/mcp/account/` (account-wide tools)
+- **Server URL:** `https://sellvance.com/mcp/`. The workspace comes from your sign-in or API key, so the URL is the same for everyone
 - **Transport:** Streamable HTTP
 - **Auth:** OAuth 2.1 (Claude.ai, Claude Desktop, ChatGPT) or an API key (Claude Code, Cursor, VS Code, scripts)
 - **Tools:** 309, one per endpoint of the Sellvance REST API. See [TOOLS.md](TOOLS.md)
@@ -15,19 +15,19 @@ This repository has the connection instructions, the full tool list, two agent s
 ## Quick start
 
 1. Create a free account at [sellvance.com](https://sellvance.com).
-2. In the app, open **Settings → MCP**. Copy your workspace URL. For Claude Code, Cursor or VS Code, also create an API key on that page.
+2. For Claude Code, Cursor or VS Code, open **Settings → MCP** in the app and create an API key there. Claude.ai and ChatGPT need no key: they sign in.
 3. Connect your client (below) and ask it something, for example: *"Find plastics manufacturers in Ohio with 10–249 employees and show me the first 20."*
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http sellvance https://sellvance.com/mcp/ws/YOUR_WORKSPACE_ID/ \
+claude mcp add --transport http sellvance https://sellvance.com/mcp/ \
   --header "Authorization: Bearer YOUR_API_KEY"
 ```
 
 ### Claude.ai and Claude Desktop
 
-**Settings → Connectors → Add custom connector**, paste the workspace URL. Claude opens a Sellvance sign-in page where you pick the workspace and approve access. There is no key to copy. Review or revoke connectors in Sellvance under **Settings → MCP → Connected apps**.
+**Settings → Connectors → Add custom connector**, paste `https://sellvance.com/mcp/`. Claude opens a Sellvance sign-in page where you pick the workspace and approve access. There is no key to copy. Review or revoke connectors in Sellvance under **Settings → MCP → Connected apps**.
 
 If your Claude Desktop version has no custom connectors, use the `mcp-remote` bridge in `claude_desktop_config.json`:
 
@@ -36,7 +36,7 @@ If your Claude Desktop version has no custom connectors, use the `mcp-remote` br
   "mcpServers": {
     "sellvance": {
       "command": "npx",
-      "args": ["-y", "mcp-remote", "https://sellvance.com/mcp/ws/YOUR_WORKSPACE_ID/",
+      "args": ["-y", "mcp-remote", "https://sellvance.com/mcp/",
                "--header", "Authorization: Bearer YOUR_API_KEY"]
     }
   }
@@ -45,7 +45,7 @@ If your Claude Desktop version has no custom connectors, use the `mcp-remote` br
 
 ### ChatGPT
 
-Turn on Developer mode, then add a connector with the workspace URL. ChatGPT runs the same OAuth sign-in as Claude.ai. Requires a plan with Developer mode.
+Turn on Developer mode, then add a connector with `https://sellvance.com/mcp/`. ChatGPT runs the same OAuth sign-in as Claude.ai. Requires a plan with Developer mode.
 
 ### Cursor
 
@@ -55,7 +55,7 @@ Turn on Developer mode, then add a connector with the workspace URL. ChatGPT run
 {
   "mcpServers": {
     "sellvance": {
-      "url": "https://sellvance.com/mcp/ws/YOUR_WORKSPACE_ID/",
+      "url": "https://sellvance.com/mcp/",
       "headers": { "Authorization": "Bearer YOUR_API_KEY" }
     }
   }
@@ -71,7 +71,7 @@ Turn on Developer mode, then add a connector with the workspace URL. ChatGPT run
   "servers": {
     "sellvance": {
       "type": "http",
-      "url": "https://sellvance.com/mcp/ws/YOUR_WORKSPACE_ID/",
+      "url": "https://sellvance.com/mcp/",
       "headers": { "Authorization": "Bearer YOUR_API_KEY" }
     }
   }
@@ -79,6 +79,10 @@ Turn on Developer mode, then add a connector with the workspace URL. ChatGPT run
 ```
 
 Any other client that speaks Streamable HTTP works the same way: the URL plus an `Authorization: Bearer` header.
+
+### Several workspaces
+
+One connection works with one workspace. For a second workspace, add the connector again (for example "Sellvance — Beta") and pick that workspace at sign-in, or create an API key in that workspace. An account-level API key has no workspace of its own: use it with `https://sellvance.com/mcp/ws/<workspace-id>/` (the ID is on **Settings → MCP**), or with `https://sellvance.com/mcp/account/` for account tools such as workspaces and billing.
 
 ## What an agent can do
 
