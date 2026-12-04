@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live server on 2026-12-03: **309 tools**. Every tool is one call to the Sellvance REST API (`/api/v1/`), so this list follows the product: a new API endpoint becomes a new tool without a release of this repository.
+Generated from the live server on 2026-12-04: **309 tools**. Every tool is one call to the Sellvance REST API (`/api/v1/`), so this list follows the product: a new API endpoint becomes a new tool without a release of this repository.
 
 Your client sees only the tools your key or connector allows (see *Scopes* in the README). Workspace tools are on `/mcp/ws/<workspace>/`, account tools on `/mcp/account/`.
 
@@ -10,34 +10,34 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | Tool | Scope | What it does |
 | --- | --- | --- |
 | `companies_get` | discovery:read | Get a single company by GUID |
+| `companies_get_details` | discovery:read | Get enriched details for a company |
 | `companies_search` | discovery:read | Search the company database |
 | `company_persons_get` | discovery:read | Get one person-at-company record |
 | `company_persons_list` | discovery:read | List people at a company |
-| `discovery_companies_details_retrieve` | discovery:read | Get one: companies details |
-| `discovery_countries_list` | discovery:read | List: countries |
-| `discovery_countries_retrieve` | discovery:read | Get one: countries |
-| `discovery_domains_list` | discovery:read | List: domains |
-| `discovery_domains_retrieve` | discovery:read | Get one: domains |
-| `discovery_industries_list` | discovery:read | List: industries |
-| `discovery_industries_retrieve` | discovery:read | Get one: industries |
+| `discovery_countries_list` | discovery:read | List countries |
+| `discovery_countries_retrieve` | discovery:read | Get one country |
+| `discovery_domains_list` | discovery:read | List company domains |
+| `discovery_domains_retrieve` | discovery:read | Get one domain |
+| `discovery_industries_list` | discovery:read | List legacy industries |
+| `discovery_industries_retrieve` | discovery:read | Get one legacy industry |
 | `discovery_industry_tags_list` | discovery:read | List the industry taxonomy |
 | `discovery_industry_tags_retrieve` | discovery:read | Retrieve one industry tag by slug |
-| `discovery_keywords_list` | discovery:read | List: keywords |
-| `discovery_keywords_retrieve` | discovery:read | Get one: keywords |
-| `discovery_localities_list` | discovery:read | List: localities |
-| `discovery_localities_retrieve` | discovery:read | Get one: localities |
-| `discovery_reference_countries_json_gz_retrieve` | discovery:read | Countries, each with its compliance email tier (the discovery filter shows it and can hide the consent-only ones). |
-| `discovery_reference_industries_json_gz_retrieve` | discovery:read | Get one: reference industries |
-| `discovery_reference_industry_tags_json_gz_retrieve` | discovery:read | The Layer 2 taxonomy, for the worker catalogs and for any client that wants the whole vocabulary in one request. |
-| `discovery_reference_localities_json_gz_retrieve` | discovery:read | Get one: reference localities |
-| `discovery_reference_regions_json_gz_retrieve` | discovery:read | Get one: reference regions |
-| `discovery_regions_list` | discovery:read | List: regions |
-| `discovery_regions_retrieve` | discovery:read | Get one: regions |
+| `discovery_keywords_list` | discovery:read | List company keywords |
+| `discovery_keywords_retrieve` | discovery:read | Get one keyword |
+| `discovery_localities_list` | discovery:read | List localities (cities, towns) |
+| `discovery_localities_retrieve` | discovery:read | Get one locality |
+| `discovery_reference_countries_json_gz_retrieve` | discovery:read | All countries in one download |
+| `discovery_reference_industries_json_gz_retrieve` | discovery:read | All legacy industries in one download |
+| `discovery_reference_industry_tags_json_gz_retrieve` | discovery:read | All industry tags in one download |
+| `discovery_reference_localities_json_gz_retrieve` | discovery:read | All localities in one download |
+| `discovery_reference_regions_json_gz_retrieve` | discovery:read | All regions in one download |
+| `discovery_regions_list` | discovery:read | List regions (states, provinces) |
+| `discovery_regions_retrieve` | discovery:read | Get one region |
 | `discovery_stat_codes_list` | discovery:read | List Layer 1 statistical codes |
-| `discovery_stat_codes_retrieve` | discovery:read | Get one: stat codes |
+| `discovery_stat_codes_retrieve` | discovery:read | Get one statistical code |
 | `discovery_watched_parameters_list` | discovery:read | List the watched website parameters |
+| `persons_get` | discovery:read | Get a single person record |
 | `workspaces_company_access_list` | core:read | List discovery companies accessible to this workspace |
-| `workspaces_discovery_persons_retrieve` | discovery:read | Get one: persons |
 | `workspaces_person_access_list` | core:read | List discovery persons accessible to this workspace |
 
 ## Leads (28)
@@ -65,13 +65,13 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `leads_run_automation` | leads:write | Run automation(s) on a single lead |
 | `leads_typeahead` | leads:read | Look up leads by name prefix (for pickers) |
 | `leads_update` | leads:write | Update lead fields (partial) |
-| `workspaces_files_list` | core:read | List: files |
-| `workspaces_files_retrieve` | core:read | Get one: files |
+| `workspaces_files_list` | core:read | List uploaded and exported files |
+| `workspaces_files_retrieve` | core:read | Get one file |
 | `workspaces_leads_facets` | leads:read | Get value distribution for a lead field |
 | `workspaces_leads_list` | leads:read | List leads with filtering, search, and pagination |
 | `workspaces_view_configs_columns_retrieve` | leads:read | List the columns a view can show |
-| `workspaces_view_configs_list` | leads:read | List: view configs |
-| `workspaces_view_configs_retrieve` | leads:read | Get one: view configs |
+| `workspaces_view_configs_list` | leads:read | List saved lead-table views |
+| `workspaces_view_configs_retrieve` | leads:read | Get one saved lead-table view |
 
 ## Segments (24)
 
@@ -96,11 +96,11 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `segments_relationships` | leads:read | Get the segment relationship graph for a workspace |
 | `segments_unpin` | leads:write | Unpin a segment |
 | `segments_update` | leads:write | Update segment fields |
-| `workspaces_segments_automations_create` | leads:write | Create: segments automations |
-| `workspaces_segments_automations_destroy` | leads:write | Delete: segments automations |
-| `workspaces_segments_automations_list` | leads:read | List: segments automations |
-| `workspaces_segments_automations_partial_update` | leads:write | Update: segments automations |
-| `workspaces_segments_automations_retrieve` | leads:read | Get one: segments automations |
+| `workspaces_segments_automations_create` | leads:write | Attach an enrichment to a segment |
+| `workspaces_segments_automations_destroy` | leads:write | Remove an automation from a segment |
+| `workspaces_segments_automations_list` | leads:read | List a segment's automations |
+| `workspaces_segments_automations_partial_update` | leads:write | Update an automation |
+| `workspaces_segments_automations_retrieve` | leads:read | Get one automation |
 
 ## Saved searches (7)
 
@@ -109,10 +109,10 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `saved_searches_add_now` | leads:write | Run a saved search immediately |
 | `saved_searches_bulk_toggle` | leads:write | Bulk enable/disable saved searches |
 | `saved_searches_create` | leads:write | Create a saved discovery search |
-| `saved_searches_delete` | leads:write | Delete: saved searches |
-| `saved_searches_get` | leads:read | Saved searches get |
+| `saved_searches_delete` | leads:write | Delete a saved search |
+| `saved_searches_get` | leads:read | Get one saved search |
 | `saved_searches_list` | leads:read | List saved discovery searches |
-| `saved_searches_update` | leads:write | Update: saved searches |
+| `saved_searches_update` | leads:write | Update a saved search |
 
 ## Context fields and filters (19)
 
@@ -125,11 +125,11 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `context_fields_references` | core:read | What else references this context field's key |
 | `context_fields_rename` | core:write | Rename a context field and remap it on every lead |
 | `context_fields_template_variables` | core:read | All variables available in message templates |
-| `workspaces_context_fields_create` | core:write | Create: context fields |
-| `workspaces_context_fields_destroy` | core:write | Delete: context fields |
+| `workspaces_context_fields_create` | core:write | Declare a context field |
+| `workspaces_context_fields_destroy` | core:write | Delete a context field definition |
 | `workspaces_context_fields_list` | core:read | List the workspace's custom context fields |
-| `workspaces_context_fields_partial_update` | core:write | Update: context fields |
-| `workspaces_context_fields_retrieve` | core:read | Get one: context fields |
+| `workspaces_context_fields_partial_update` | core:write | Update a context field definition |
+| `workspaces_context_fields_retrieve` | core:read | Get one context field |
 | `workspaces_filter_configs_create` | leads:write | Create a filter configuration |
 | `workspaces_filter_configs_destroy` | leads:write | Delete a filter configuration |
 | `workspaces_filter_configs_list` | leads:read | List filter configs |
@@ -143,11 +143,11 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | Tool | Scope | What it does |
 | --- | --- | --- |
 | `enrichments_logs` | leads:read | Workspace-wide enrichment run log |
-| `workspaces_enrichment_profiles_create` | leads:write | Create: enrichment profiles |
-| `workspaces_enrichment_profiles_destroy` | leads:write | Delete: enrichment profiles |
-| `workspaces_enrichment_profiles_list` | leads:read | List: enrichment profiles |
-| `workspaces_enrichment_profiles_partial_update` | leads:write | Update: enrichment profiles |
-| `workspaces_enrichment_profiles_retrieve` | leads:read | Get one: enrichment profiles |
+| `workspaces_enrichment_profiles_create` | leads:write | Create a custom API enrichment profile |
+| `workspaces_enrichment_profiles_destroy` | leads:write | Delete a custom API enrichment profile |
+| `workspaces_enrichment_profiles_list` | leads:read | List API enrichment profiles |
+| `workspaces_enrichment_profiles_partial_update` | leads:write | Update a custom API enrichment profile |
+| `workspaces_enrichment_profiles_retrieve` | leads:read | Get one API enrichment profile |
 | `workspaces_enrichments_oauth_disconnect_create` | leads:write | Delete an OAuth2 connection. |
 | `workspaces_enrichments_oauth_status_retrieve` | leads:read | Check if an OAuth2 connection exists for a given provider_key. |
 | `workspaces_enrichments_schema_retrieve` | leads:read | Return JSON schema for all enrichment types, describing their form fields. |
@@ -174,12 +174,12 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `sequences_copy` | outreach:write | Duplicate a sequence (with all its steps) |
 | `sequences_create` | outreach:write | Create a sequence (usually with steps) |
 | `sequences_delete` | outreach:write | Delete a sequence |
-| `sequences_get` | outreach:read | CRUD for sequences, workspace-scoped. |
+| `sequences_get` | outreach:read | Get one sequence |
 | `sequences_list` | outreach:read | List reusable email sequences |
 | `sequences_update` | outreach:write | Edit a sequence's name/metadata |
 | `steps_create` | outreach:write | Add a step to a sequence |
 | `steps_delete` | outreach:write | Remove a step from a sequence |
-| `steps_get` | outreach:read | CRUD for steps, nested under sequence. |
+| `steps_get` | outreach:read | Get one step of a sequence |
 | `steps_list` | outreach:read | List steps within a sequence |
 | `steps_reorder` | outreach:write | Reorder the steps of a sequence |
 | `steps_test_run` | outreach:write | Run an API step once against one lead (real call) |
@@ -237,7 +237,7 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `messages_compose` | outreach:write | Compose a manual outbound message |
 | `messages_create` | outreach:write | Create a one-off message (outside a campaign) |
 | `messages_delete` | outreach:write | Delete a draft message |
-| `messages_get` | outreach:read | Messages get |
+| `messages_get` | outreach:read | Get one message |
 | `messages_list` | outreach:read | List messages (the unified outreach inbox) |
 | `messages_mark_bounced` | outreach:write | Mark a message as bounced (after out-of-band signal) |
 | `messages_mark_replied` | outreach:write | Record that the lead replied to this message |
@@ -265,17 +265,17 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `workspaces_mailboxes_bulk_toggle_create` | core:write | Bulk toggle is_enabled on mailboxes. |
 | `workspaces_mailboxes_bulk_unarchive_create` | core:write | Bulk unarchive ({"sqids": [...]}); managed mailboxes come back in errors. |
 | `workspaces_mailboxes_bulk_update_create` | core:write | Bulk-set mailbox fields (name, signature, forward_to_email, delete_after_days). |
-| `workspaces_mailboxes_create` | core:write | Create: mailboxes |
+| `workspaces_mailboxes_create` | core:write | Connect your own mailbox |
 | `workspaces_mailboxes_destroy` | core:write | Delete an archived mailbox permanently |
-| `workspaces_mailboxes_health_check_create` | core:write | Create: mailboxes health check |
-| `workspaces_mailboxes_health_retrieve` | core:read | Get one: mailboxes health |
+| `workspaces_mailboxes_health_check_create` | core:write | Run a health check on a mailbox |
+| `workspaces_mailboxes_health_retrieve` | core:read | Last health check result for a mailbox |
 | `workspaces_mailboxes_list` | core:read | Rich list with paginator + filter + meta. |
-| `workspaces_mailboxes_partial_update` | core:write | Update: mailboxes |
+| `workspaces_mailboxes_partial_update` | core:write | Update a mailbox |
 | `workspaces_mailboxes_provision_create` | core:write | Provision a Sellvance-managed mailbox (charges connects monthly) |
 | `workspaces_mailboxes_provision_info_retrieve` | core:read | Info for the create-managed-mailbox UI |
 | `workspaces_mailboxes_resume_create` | core:write | Resume a mailbox the compliance monitor paused |
-| `workspaces_mailboxes_retrieve` | core:read | Get one: mailboxes |
-| `workspaces_mailboxes_send_limits_retrieve` | core:read | Get one: mailboxes send limits |
+| `workspaces_mailboxes_retrieve` | core:read | Get one mailbox |
+| `workspaces_mailboxes_send_limits_retrieve` | core:read | Daily sending counts for a mailbox |
 | `workspaces_mailboxes_signals_retrieve` | core:read | Delivery signal for a sending mailbox, by recipient segment |
 | `workspaces_mailboxes_test_connection_create` | core:write | Test a mailbox's enabled SMTP/IMAP connections |
 | `workspaces_mailboxes_unarchive_create` | core:write | Restore an archived mailbox (comes back disabled) |
@@ -284,37 +284,37 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 
 | Tool | Scope | What it does |
 | --- | --- | --- |
-| `workspaces_domain_purchases_cancel_create` | core:write | Create: domain purchases cancel |
-| `workspaces_domain_purchases_create` | core:write | Create: domain purchases |
-| `workspaces_domain_purchases_destroy` | core:write | Delete: domain purchases |
-| `workspaces_domain_purchases_execute_create` | core:write | Create: domain purchases execute |
-| `workspaces_domain_purchases_list` | core:read | List: domain purchases |
-| `workspaces_domain_purchases_retrieve` | core:read | Get one: domain purchases |
+| `workspaces_domain_purchases_cancel_create` | core:write | Cancel a domain purchase |
+| `workspaces_domain_purchases_create` | core:write | Start a domain purchase |
+| `workspaces_domain_purchases_destroy` | core:write | Delete an unpaid domain purchase |
+| `workspaces_domain_purchases_execute_create` | core:write | Confirm a PayPal payment for a domain purchase |
+| `workspaces_domain_purchases_list` | core:read | List domain purchases |
+| `workspaces_domain_purchases_retrieve` | core:read | Get one domain purchase |
 | `workspaces_domain_purchases_retry_payment_create` | core:write | Reset a FAILED purchase back to PENDING_PAYMENT with a new PayPal order. |
-| `workspaces_domain_registrations_contact_partial_update` | core:write | Update: domain registrations contact |
-| `workspaces_domain_registrations_list` | core:read | List: domain registrations |
-| `workspaces_domain_registrations_retrieve` | core:read | Get one: domain registrations |
-| `workspaces_domain_registrations_retry_create` | core:write | Create: domain registrations retry |
+| `workspaces_domain_registrations_contact_partial_update` | core:write | Change the registrant contact of a domain |
+| `workspaces_domain_registrations_list` | core:read | List domain registrations |
+| `workspaces_domain_registrations_retrieve` | core:read | Get one domain registration |
+| `workspaces_domain_registrations_retry_create` | core:write | Retry a failed domain registration |
 | `workspaces_domains_bulk_set_redirect_create` | core:write | Set or clear redirect_url on multiple domains at once. |
-| `workspaces_domains_create` | core:write | Create: domains |
-| `workspaces_domains_destroy` | core:write | Delete: domains |
+| `workspaces_domains_create` | core:write | Add an external domain |
+| `workspaces_domains_destroy` | core:write | Remove a domain |
 | `workspaces_domains_dmarc_retrieve` | core:read | DMARC aggregate reports for a domain |
 | `workspaces_domains_dns_records_create` | core:write | List DNS verification records (GET) or create one (POST, managed) |
-| `workspaces_domains_dns_records_delete_create` | core:write | Create: domains dns records delete |
+| `workspaces_domains_dns_records_delete_create` | core:write | Delete a DNS record on a managed domain |
 | `workspaces_domains_dns_records_list` | core:read | List DNS verification records (GET) or create one (POST, managed) |
 | `workspaces_domains_dns_records_live_retrieve` | core:read | Live, editable DNS records from the registrar (DNS editor) |
-| `workspaces_domains_dns_records_update_create` | core:write | Create: domains dns records update |
+| `workspaces_domains_dns_records_update_create` | core:write | Change a DNS record on a managed domain |
 | `workspaces_domains_fix_dns_create` | core:write | Re-run DNS setup (email + redirect A/AAAA) on a managed domain |
 | `workspaces_domains_link_checks_retrieve` | core:read | Provider link-check rates for a sending domain |
-| `workspaces_domains_list` | core:read | List: domains |
-| `workspaces_domains_partial_update` | core:write | Update: domains |
+| `workspaces_domains_list` | core:read | List sending domains |
+| `workspaces_domains_partial_update` | core:write | Update a domain |
 | `workspaces_domains_postmaster_connect_create` | core:write | Connect a domain to Google Postmaster Tools (or re-verify) |
 | `workspaces_domains_postmaster_retrieve` | core:read | Google Postmaster Tools data for a domain |
-| `workspaces_domains_retrieve` | core:read | Get one: domains |
+| `workspaces_domains_retrieve` | core:read | Get one domain |
 | `workspaces_domains_signals_retrieve` | core:read | Delivery signal for a sending domain, by recipient segment |
 | `workspaces_domains_suggest_create` | core:write | Return a page of alternate-domain suggestions with availability. |
-| `workspaces_domains_tlds_retrieve` | core:read | Get one: domains tlds |
-| `workspaces_domains_verify_create` | core:write | Create: domains verify |
+| `workspaces_domains_tlds_retrieve` | core:read | List domain zones you can buy |
+| `workspaces_domains_verify_create` | core:write | Check a domain's DNS now |
 
 ## Compliance (15)
 
@@ -343,15 +343,15 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `jobs_cancel` | core:write | Cancel a running background job |
 | `jobs_get` | core:read | Poll a single background job |
 | `jobs_list` | core:read | List background jobs for this workspace |
-| `workspaces_api_keys_list` | core:read | Manages workspace-bound API keys for the URL workspace. |
-| `workspaces_api_keys_retrieve` | core:read | Manages workspace-bound API keys for the URL workspace. |
+| `workspaces_api_keys_list` | core:read | List this workspace's API keys |
+| `workspaces_api_keys_retrieve` | core:read | Get one workspace API key |
 
 ## Account (account endpoint) (38)
 
 | Tool | Scope | What it does |
 | --- | --- | --- |
-| `account_api_keys_list` | core:read | Manages account-level API keys (no workspace binding). |
-| `account_api_keys_retrieve` | core:read | Manages account-level API keys (no workspace binding). |
+| `account_api_keys_list` | core:read | List account-wide API keys |
+| `account_api_keys_retrieve` | core:read | Get one account-wide API key |
 | `account_dashboard` | core:read | Account-wide dashboard data |
 | `account_oauth_consents_list` | core:read | List + revoke OAuth consents for the caller's account. |
 | `account_oauth_consents_retrieve` | core:read | List + revoke OAuth consents for the caller's account. |
