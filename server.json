@@ -3,7 +3,23 @@
   "name": "io.github.Sellvance/sellvance-mcp",
   "title": "Sellvance",
   "description": "Find B2B companies, research them with AI and run cold email campaigns from your agent.",
-  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://sellvance.com/static/brand/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    },
+    {
+      "src": "https://sellvance.com/static/brand/apple-touch-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "180x180"
+      ]
+    }
+  ],
+  "version": "1.0.1",
   "websiteUrl": "https://sellvance.com",
   "repository": {
     "url": "https://github.com/Sellvance/sellvance-mcp",
