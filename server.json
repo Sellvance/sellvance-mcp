@@ -1,0 +1,32 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Sellvance/sellvance-mcp",
+  "title": "Sellvance",
+  "description": "Find B2B companies, research them with AI and run cold email campaigns from your agent.",
+  "version": "1.0.0",
+  "websiteUrl": "https://sellvance.com",
+  "repository": {
+    "url": "https://github.com/Sellvance/sellvance-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sellvance.com/mcp/ws/{workspace_id}/",
+      "variables": {
+        "workspace_id": {
+          "description": "Your workspace ID, shown in the Sellvance app under Settings → MCP",
+          "isRequired": true
+        }
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <API key> from Settings → MCP. Not needed in clients that sign in with OAuth (Claude.ai, ChatGPT).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
