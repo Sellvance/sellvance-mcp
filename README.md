@@ -9,7 +9,7 @@ This repository has the connection instructions, the full tool list, two agent s
 - **Server URL:** `https://sellvance.com/mcp/`. The workspace comes from your sign-in or API key, so the URL is the same for everyone
 - **Transport:** Streamable HTTP
 - **Auth:** OAuth 2.1 (Claude.ai, Claude Desktop, ChatGPT) or an API key (Claude Code, Cursor, VS Code, scripts)
-- **Tools:** 309, one per endpoint of the Sellvance REST API. See [TOOLS.md](TOOLS.md)
+- **Tools:** 317, one per endpoint of the Sellvance REST API. See [TOOLS.md](TOOLS.md)
 - **Price:** the MCP server is included in the free tier, with 2,000 welcome connects. Paid plans from $199/month ([pricing](https://sellvance.com/pricing/))
 
 ## Quick start

@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live server on 2026-12-04: **309 tools**. Every tool is one call to the Sellvance REST API (`/api/v1/`), so this list follows the product: a new API endpoint becomes a new tool without a release of this repository.
+Generated from the live server on 2026-12-16: **317 tools**. Every tool is one call to the Sellvance REST API (`/api/v1/`), so this list follows the product: a new API endpoint becomes a new tool without a release of this repository.
 
 Your client sees only the tools your key or connector allows (see *Scopes* in the README). Workspace tools are on `/mcp/` (or `/mcp/ws/<workspace>/` with an account-level key), account tools on `/mcp/account/`.
 
@@ -40,10 +40,17 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `workspaces_company_access_list` | core:read | List discovery companies accessible to this workspace |
 | `workspaces_person_access_list` | core:read | List discovery persons accessible to this workspace |
 
-## Leads (28)
+## Leads (36)
 
 | Tool | Scope | What it does |
 | --- | --- | --- |
+| `lead_activities_cancel` | core:write | Cancel an open follow-up task |
+| `lead_activities_complete` | core:write | Mark a follow-up task done |
+| `lead_activities_create` | core:write | Log an action on a lead, or create a follow-up task |
+| `lead_activities_delete` | core:write | Delete an activity or task |
+| `lead_activities_get` | core:read | Get one activity or task |
+| `lead_activities_list` | core:read | List logged actions and follow-up tasks |
+| `lead_activities_update` | core:write | Edit an activity, or reschedule an open task |
 | `lead_add_to_segment` | leads:write | Add a lead to a segment. |
 | `lead_remove_from_segment` | leads:write | Remove a lead from a segment. |
 | `leads_assign_discovery` | leads:write | Link an existing lead to a discovery company and/or person |
@@ -63,6 +70,7 @@ Your client sees only the tools your key or connector allows (see *Scopes* in th
 | `leads_delete` | leads:write | Delete a lead |
 | `leads_get` | leads:read | Get a single lead (detail view) |
 | `leads_run_automation` | leads:write | Run automation(s) on a single lead |
+| `leads_timeline` | leads:read | A lead's history: campaigns, messages, logged actions, tasks, status changes |
 | `leads_typeahead` | leads:read | Look up leads by name prefix (for pickers) |
 | `leads_update` | leads:write | Update lead fields (partial) |
 | `workspaces_files_list` | core:read | List uploaded and exported files |
